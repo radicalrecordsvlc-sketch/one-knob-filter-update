@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "productId": "com.radicalrecords.guanofilter",
+  "channel": "stable",
+  "available": false,
+  "version": "5.64.0",
+  "releaseDate": "2026-11-30",
+  "releaseNotes": "The stable 5.64.0 baseline is installed. No signed update package has been published yet.",
+  "installerUrl": "",
+  "sha256": "",
+  "minimumUpdaterVersion": "1.0.0"
+}
