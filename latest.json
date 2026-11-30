@@ -5,7 +5,7 @@
   "available": false,
   "version": "5.64.0",
   "releaseDate": "2026-11-30",
-  "releaseNotes": "The stable 5.64.0 baseline is installed. No signed update package has been published yet.",
+  "releaseNotes": "No installer update has been published yet. The current stable baseline is 5.64.0.",
   "installerUrl": "",
   "sha256": "",
   "minimumUpdaterVersion": "1.0.0"
