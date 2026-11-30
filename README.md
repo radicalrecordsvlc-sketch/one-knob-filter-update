@@ -1,11 +1,19 @@
-# ONE KNOB FILTER — update channel
+# ONE KNOB FILTER — public update channel
 
-This public repository contains **release metadata and built installer assets only**. The product source remains in the private [one-knob-filter](https://github.com/radicalrecordsvlc-sketch/one-knob-filter) repository.
+This repository contains **release metadata and built Windows installers only**. The plugin source remains in the private [one-knob-filter](https://github.com/radicalrecordsvlc-sketch/one-knob-filter) repository.
 
-The plugin checks `latest.json` over HTTPS. A release is accepted only when the detached RSA/SHA-256 manifest signature verifies against the public key embedded in the plugin; the downloaded installer is also checked against its SHA-256 digest. No GitHub owner token is used by the plugin.
+## Client behavior
 
-## Release publication
+On plugin UI startup, the Windows client checks `latest.json` on a background thread. If a newer version exists, it downloads the installer into the current user's AppData folder and verifies the installer SHA-256 against the manifest. It never performs network work on the audio thread and does not replace a VST3 bundle while a DAW may have it loaded.
 
-The source repository's protected release workflow builds VST3 + Standalone + installer, signs the manifest with the private Actions secret, and publishes the installer as an asset here. The workflow needs a narrowly scoped `UPDATES_REPO_TOKEN` secret with write access to this repository. Never commit that token or the signing private key.
+The user then chooses **INSTALL**. Windows asks for administrator approval and opens the normal setup UI. Close FL Studio and other DAWs before pressing Install; run Manage Plugins only if FL Studio does not discover the updated VST3 after restart. This is an interactive updater, not a silent in-process update.
 
-Until a signed installer release is published, `latest.json` has `available: false` and clients will report that no update is available.
+## Publishing a release
+
+The private source repository contains `.github/workflows/publish-update.yml`. To publish, update the CMake project version and installer metadata together, commit the changes, then push a matching tag such as `v5.65.0`. The workflow builds VST3 + Standalone, packages the setup EXE, creates a release here, computes SHA-256 and updates `latest.json`.
+
+Add a fine-grained personal access token as the **Actions secret** `UPDATES_REPO_TOKEN` in the private source repository. Limit it to this repository and grant only **Contents: read and write**. Never store the token in source, the public repo, the plugin binary, or the manifest. Rotate any token previously pasted into chat.
+
+## Initial state and trust
+
+`latest.json` starts with `available: false`; no installer is published yet. The workflow verifies package integrity with SHA-256 over HTTPS. **Authenticode installer signing and signed-manifest verification are not configured yet.** Before commercial distribution, add a code-signing certificate and a detached manifest signature so clients can authenticate the publisher independently of GitHub account access.
