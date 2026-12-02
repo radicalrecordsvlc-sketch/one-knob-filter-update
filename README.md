@@ -16,4 +16,6 @@ Add a fine-grained personal access token as the **Actions secret** `UPDATES_REPO
 
 ## Initial state and trust
 
+Aviso de seguridad: el manifiesto `latest.json` todavía no está firmado criptográficamente y el instalador todavía no tiene firma Authenticode; por ahora solo hay HTTPS y verificación SHA-256.
+
 `latest.json` starts with `available: false`; no installer is published yet. The workflow verifies package integrity with SHA-256 over HTTPS. **Authenticode installer signing and signed-manifest verification are not configured yet.** Before commercial distribution, add a code-signing certificate and a detached manifest signature so clients can authenticate the publisher independently of GitHub account access.
